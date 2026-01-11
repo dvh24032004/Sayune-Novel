@@ -1,0 +1,41 @@
+'use strict';
+
+export async function up(queryInterface, Sequelize) {
+  await queryInterface.createTable('chatbox', {
+    id: { 
+      type: Sequelize.INTEGER, 
+      autoIncrement: true, 
+      primaryKey: true 
+    },
+    
+    user_id: {
+      type: Sequelize.INTEGER,
+      allowNull: true,
+      references: {
+        model: 'users',
+        key: 'id'
+      },
+      onUpdate: 'CASCADE',
+    },
+
+    chatbox_content: { 
+      type: Sequelize.TEXT 
+    },
+
+    createdAt: { 
+      type: Sequelize.DATE, 
+      allowNull: false, 
+      defaultValue: Sequelize.literal('GETDATE()') 
+    },
+
+    updatedAt: { 
+      type: Sequelize.DATE, 
+      allowNull: false, 
+      defaultValue: Sequelize.literal('GETDATE()') 
+    },
+  });
+}
+
+export async function down(queryInterface, Sequelize) {
+  await queryInterface.dropTable('chatbox');
+}
